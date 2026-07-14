@@ -9,7 +9,7 @@ app.use(cookieParser());
 app.use(cors({
   origin: [
     "http://localhost:5173",                     // For local development
-    "https://spotify-project-sepia.vercel.app/" //for the deployement process
+    "https://spotify-project-sepia.vercel.app" //for the deployement process
   ],
   credentials: true
 }));
