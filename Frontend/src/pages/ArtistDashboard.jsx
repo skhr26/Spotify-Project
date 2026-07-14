@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { UploadCloud, Check, Plus, Trash2, Copy, Disc, Music, FileAudio } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const ArtistDashboard = ({ activeSection = 'upload' }) => {
   const [songs, setSongs] = useState([]);
@@ -20,7 +21,9 @@ const ArtistDashboard = ({ activeSection = 'upload' }) => {
   const fetchAllSongs = async () => {
     setSongsLoading(true);
     try {
-      const response = await fetch('/api/music/');
+      const response = await fetch(`${API_BASE_URL}/api/music/`, {
+        credentials: 'include'
+      });
       const data = await response.json();
       if (response.ok) {
         setSongs(data.musics || []);
@@ -59,8 +62,9 @@ const ArtistDashboard = ({ activeSection = 'upload' }) => {
     formData.append('title', songTitle);
 
     try {
-      const response = await fetch('/api/music/upload', {
+      const response = await fetch(`${API_BASE_URL}/api/music/upload`, {
         method: 'POST',
+        credentials: 'include',
         body: formData,
       });
 
@@ -99,9 +103,10 @@ const ArtistDashboard = ({ activeSection = 'upload' }) => {
     setMessage('');
 
     try {
-      const response = await fetch('/api/music/album', {
+      const response = await fetch(`${API_BASE_URL}/api/music/album`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({
           title: albumTitle,
           musicIds: selectedSongs

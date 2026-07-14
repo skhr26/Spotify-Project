@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Play, ArrowLeft, Disc, Music } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const AlbumDetail = ({ albumId, onBack, onPlayTrack }) => {
   const [album, setAlbum] = useState(null);
@@ -13,7 +14,9 @@ const AlbumDetail = ({ albumId, onBack, onPlayTrack }) => {
       setError('');
       try {
         // 1. Fetch the album details
-        const albumRes = await fetch(`/api/music/album/${albumId}`);
+        const albumRes = await fetch(`${API_BASE_URL}/api/music/album/${albumId}`, {
+          credentials: 'include'
+        });
         const albumData = await albumRes.json();
         
         if (!albumRes.ok) {
@@ -24,7 +27,9 @@ const AlbumDetail = ({ albumId, onBack, onPlayTrack }) => {
         setAlbum(fetchedAlbum);
 
         // 2. Fetch all songs in order to find details for the IDs inside fetchedAlbum.musics
-        const songsRes = await fetch('/api/music/');
+        const songsRes = await fetch(`${API_BASE_URL}/api/music/`, {
+          credentials: 'include'
+        });
         const songsData = await songsRes.json();
 
         if (songsRes.ok && fetchedAlbum) {

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Play, Disc, Music } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const UserDashboard = ({ onPlayTrack, onViewAlbum, refreshTrigger }) => {
   const [songs, setSongs] = useState([]);
@@ -13,7 +14,9 @@ const UserDashboard = ({ onPlayTrack, onViewAlbum, refreshTrigger }) => {
       setError('');
       try {
         // Fetch songs
-        const songsResponse = await fetch('/api/music/');
+        const songsResponse = await fetch(`${API_BASE_URL}/api/music/`, {
+          credentials: 'include'
+        });
         const songsData = await songsResponse.json();
         
         if (songsResponse.ok) {
@@ -23,7 +26,9 @@ const UserDashboard = ({ onPlayTrack, onViewAlbum, refreshTrigger }) => {
         }
 
         // Fetch albums
-        const albumsResponse = await fetch('/api/music/album');
+        const albumsResponse = await fetch(`${API_BASE_URL}/api/music/album`, {
+          credentials: 'include'
+        });
         const albumsData = await albumsResponse.json();
         
         if (albumsResponse.ok) {
