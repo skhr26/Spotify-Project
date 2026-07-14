@@ -13,7 +13,7 @@ export const parseJwt = (token) => {
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('spotify_clone_user');
+    const saved = localStorage.getItem('zenith_user');
     return saved ? JSON.parse(saved) : null;
   });
   const [loading, setLoading] = useState(false);
@@ -47,7 +47,7 @@ export const AuthProvider = ({ children }) => {
       };
 
       setUser(userInfo);
-      localStorage.setItem('spotify_clone_user', JSON.stringify(userInfo));
+      localStorage.setItem('zenith_user', JSON.stringify(userInfo));
       return userInfo;
     } finally {
       setLoading(false);
@@ -80,7 +80,7 @@ export const AuthProvider = ({ children }) => {
       };
 
       setUser(userInfo);
-      localStorage.setItem('spotify_clone_user', JSON.stringify(userInfo));
+      localStorage.setItem('zenith_user', JSON.stringify(userInfo));
       return userInfo;
     } finally {
       setLoading(false);
@@ -98,7 +98,7 @@ export const AuthProvider = ({ children }) => {
       console.error('Logout request failed', e);
     } finally {
       setUser(null);
-      localStorage.removeItem('spotify_clone_user');
+      localStorage.removeItem('zenith_user');
       setLoading(false);
     }
   };
