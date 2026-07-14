@@ -6,11 +6,17 @@ const musicRoutes=require("./routes/music.routes")
 const cors=require("cors");
 app.use(express.json());
 app.use(cookieParser());
-app.use(cors())
+app.use(cors({
+  origin: [
+    "http://localhost:5173",                     // For local development
+    "https://spotify-project-sepia.vercel.app/" //for the deployement process
+  ],
+  credentials: true
+}));
 
 
 
-// basicillay har bar client side ke url mai /api/auth/endpoint karna hoga
+// basically har bar client side ke url mai /api/auth/endpoint karna hoga
 app.use("/api/auth",authRoutes);
 app.use("/api/music",musicRoutes);
 
